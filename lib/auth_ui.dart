@@ -5,6 +5,7 @@ import 'accounts.dart';
 import 'cloud.dart';
 import 'google_auth.dart';
 import 'kit.dart';
+import 'kit2.dart';
 import 'store.dart';
 
 class AuthGate extends StatefulWidget {
