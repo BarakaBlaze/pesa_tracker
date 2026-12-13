@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'platform.dart';
 import 'kit.dart';
+import 'money.dart';
 import 'model.dart';
 import 'store.dart';
 
@@ -72,7 +73,7 @@ Future<void> showTxSheet(BuildContext context, Store s, {Tx? edit}) async {
       final subNames = type == 'expense' ? s.subsOf(cat) : <String>[];
 
       Future<void> save() async {
-        final a = double.tryParse(amtC.text.replaceAll(',', '.').trim());
+        final a = parseAmount(amtC.text);
         if (a == null || a <= 0) {
           snack(ctx, 'Enter an amount greater than 0.');
           return;
@@ -316,7 +317,7 @@ Future<void> showAccountSheet(BuildContext context, Store s, {Account? edit}) as
                         snack(ctx, 'Enter an account name.');
                         return;
                       }
-                      final open = double.tryParse(openC.text.replaceAll(',', '.').trim()) ?? 0;
+                      final open = parseAmount(openC.text) ?? 0;
                       final a = edit ?? Account.create(name: n);
                       a
                         ..name = n
